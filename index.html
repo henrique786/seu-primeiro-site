@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu primeiro site no ar com IA — 6 aulas, R$ 47</title>
+<meta name="description" content="Curso curto para publicar seu primeiro site no ar em um fim de semana: 6 aulas em vídeo, prompts prontos e o código-fonte do site. R$ 47, pagamento único.">
+<meta name="theme-color" content="#0c1220">
+<meta property="og:title" content="Seu primeiro site no ar com IA">
+<meta property="og:description" content="6 aulas curtas, prompts prontos e o código do site. Do zero ao seu site publicado no GitHub Pages em um fim de semana. R$ 47, pagamento único.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<!--
+  ============================================================================
+  PONTOS DE TROCA  (edite só estes dois valores, no <script> no fim do arquivo)
+
+  1) CHECKOUT_URL  -> link de checkout da Kiwify.
+     Enquanto estiver vazio, todos os botões de compra apontam para o bloco de
+     preço desta própria página (#preco).
+
+  2) SUPORTE_EMAIL -> e-mail de suporte do rodapé (texto visível + mailto).
+  ============================================================================
+-->
+<style>
+:root{
+  --navy:#0c1220;
+  --navy-2:#182237;
+  --navy-line:#1f2637;
+  --green:#16a34a;
+  --green-dark:#15803d;
+  --green-soft:#e9f8ef;
+  --green-tint:#f2fbf6;
+  --ink:#0c1220;
+  --body:#475569;
+  --muted:#64748b;
+  --light:#f5f7fb;
+  --line:#e3e7ef;
+  --soft:#eef1f6;
+  --radius:14px;
+  --maxw:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:#fff;
+  color:var(--body);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.eyebrow{
+  margin:0 0 10px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--green-dark);
+}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.14}
+h3{font-size:17px;line-height:1.35;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:17px;line-height:1.55}
+section{padding:40px 0}
+section.tight{padding:36px 0}
+.band{background:var(--light)}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- topbar ---------- */
+.topbar{
+  background:var(--navy);
+  border-bottom:1px solid var(--navy-line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:12px;min-height:54px}
+.brand-mark{
+  flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+}
+.brand-mark svg{display:block;width:16px;height:16px}
+.brand-name{
+  margin:0;color:#fff;font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;line-height:1.2;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  background:linear-gradient(180deg,#0c1220 0%,#131c2e 55%,#182237 100%);
+  color:#cbd5e1;
+  padding:34px 0 44px;
+}
+.pill{
+  display:inline-block;margin:0 0 18px;padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(34,197,94,.35);background:rgba(22,163,74,.10);
+  color:#4ade80;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.hero h1{
+  color:#fff;font-size:33px;line-height:1.15;margin:0 0 16px;letter-spacing:-.03em;
+}
+.hero h1 em{font-style:normal;color:#4ade80}
+.hero p.lead{color:#c7d2e0;margin:0 0 26px}
+.btn{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  background:var(--green);color:#fff;border-radius:12px;padding:15px 18px;
+  font-weight:700;font-size:18px;line-height:1.2;
+  box-shadow:0 10px 24px -12px rgba(22,163,74,.9);
+  transition:background .15s ease, transform .15s ease;
+}
+.btn:hover{background:#12913f}
+.btn small{display:block;margin-top:5px;font-size:15px;font-weight:500;color:rgba(255,255,255,.92)}
+.btn-note{margin:16px 0 0;text-align:center;font-size:14px;color:#93a3b8}
+
+/* ---------- browser mock ---------- */
+.mock{
+  margin:30px 0 0;border-radius:14px;background:#fff;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.75);
+}
+.mock-bar{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;
+  border-bottom:1px solid #e9edf3;background:#fff;
+}
+.dots{display:flex;gap:6px;flex:0 0 auto}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#d7dde7}
+.mock-url{
+  flex:1;margin-left:6px;background:var(--soft);border-radius:999px;
+  padding:6px 12px;font-size:12px;color:#8a97a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mock-body{padding:14px 14px 16px;background:#fff}
+.mock-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mock-nav .a{width:70px;height:9px;border-radius:999px;background:#dde3ec}
+.mock-nav .b{display:flex;gap:7px}
+.mock-nav .b i{display:block;width:26px;height:7px;border-radius:999px;background:#dde3ec}
+.mock-hero{
+  border-radius:10px;padding:18px 14px 16px;
+  background:linear-gradient(135deg,#12602f 0%,#166534 40%,#1a8f45 100%);
+}
+.mock-hero .l{height:9px;border-radius:999px;background:rgba(255,255,255,.92)}
+.mock-hero .l.w1{width:78%}
+.mock-hero .l.w2{width:48%;margin-top:9px;background:rgba(255,255,255,.62)}
+.mock-hero .b{width:76px;height:16px;border-radius:6px;background:#fff;margin-top:16px}
+.mock-cards{display:flex;gap:10px;margin-top:12px}
+.mock-cards i{display:block;flex:1;height:44px;border-radius:8px;background:#f0f3f8;border:1px solid #e8edf4}
+.mock-caption{
+  margin:16px 0 0;text-align:center;font-size:14px;line-height:1.5;color:#94a3b8;
+}
+
+/* ---------- lists / cards ---------- */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:19px 20px;
+}
+.card + .card{margin-top:16px}
+.card h3{margin:0 0 4px;font-size:16px;line-height:1.4}
+.card p{font-size:16px;line-height:1.5}
+.stack > * + *{margin-top:14px}
+.checks,.crosses{list-style:none;margin:0;padding:0}
+.checks li,.crosses li{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:16.5px}
+.checks li:last-child,.crosses li:last-child{margin-bottom:0}
+.ico{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.ico svg{display:block;width:13px;height:13px}
+.ico.ok{background:var(--green-soft);color:var(--green-dark)}
+.ico.no{background:#eef1f6;color:#94a3b8}
+.checks strong,.crosses strong{color:var(--ink);font-weight:700}
+.card-kicker{margin:0 0 14px;font-size:16.5px;font-weight:700;color:var(--ink)}
+.card-kicker.soft{font-weight:700}
+
+/* ---------- lessons ---------- */
+.lesson{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-top:15px;
+}
+.lesson-head{display:flex;gap:14px;align-items:flex-start}
+.num{
+  flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--navy);
+  color:#fff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.lesson h3{margin:0;font-size:17px;line-height:1.32;padding-top:3px}
+.lesson .desc{margin:6px 0 0;color:var(--body);font-size:17px;line-height:1.5}
+.bullets{margin:10px 0 0;padding:0;list-style:none}
+.bullets li{position:relative;padding-left:18px;margin:0 0 5px;font-size:16px;line-height:1.45}
+.bullets li:last-child{margin-bottom:0}
+.bullets li::before{
+  content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;
+  background:#b9c3d2;
+}
+.outcome{
+  margin:12px 0 0;background:var(--green-soft);border-radius:10px;padding:12px 14px;
+  color:#166534;font-size:15.5px;line-height:1.45;
+}
+.outcome b{color:#14532d}
+
+/* ---------- price ---------- */
+.price{
+  background:linear-gradient(180deg,#0c1220 0%,#141d30 100%);
+  border-radius:20px;padding:28px 20px 24px;color:#c7d2e0;text-align:center;
+}
+.price .pill{margin-bottom:16px}
+.amount{
+  display:flex;align-items:baseline;justify-content:center;gap:2px;color:#fff;
+  font-weight:800;letter-spacing:-.03em;line-height:1;
+}
+.amount .cur{font-size:24px;font-weight:600}
+.amount .val{font-size:64px}
+.price .sub{margin:10px 0 0;font-size:15.5px;color:#a9b6c8}
+.price ul{list-style:none;margin:22px 0 0;padding:0;text-align:left}
+.price ul li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:16px;color:#dbe3ee}
+.price ul li svg{flex:0 0 auto;width:15px;height:15px;margin-top:4px;color:#4ade80}
+.price .btn{margin-top:22px}
+.price .foot{margin:14px 0 0;font-size:14px;color:#93a3b8}
+
+/* ---------- guarantee ---------- */
+.guarantee{
+  display:flex;gap:16px;align-items:flex-start;background:var(--green-tint);
+  border:1px solid #cdebd9;border-radius:var(--radius);padding:20px 18px;
+}
+.seal{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff;
+  border:1px solid #cdebd9;display:flex;align-items:center;justify-content:center;color:var(--green-dark);
+}
+.seal svg{width:22px;height:22px}
+.guarantee h3{margin:0 0 6px;font-size:16px}
+.guarantee p{margin:0;font-size:14.5px;line-height:1.6}
+
+/* ---------- honesty ---------- */
+.quote{
+  margin:0;padding:2px 0 2px 14px;border-left:3px solid #cbd5e1;
+  font-size:17px;line-height:1.6;color:var(--body);
+}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  cursor:pointer;list-style:none;padding:16px 0;
+  font-size:16.5px;font-weight:700;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:0 0 auto;position:relative;width:14px;height:14px;color:#94a3b8}
+.faq summary .pm::before,.faq summary .pm::after{
+  content:"";position:absolute;background:currentColor;border-radius:2px;
+}
+.faq summary .pm::before{left:0;top:6px;width:14px;height:2px}
+.faq summary .pm::after{left:6px;top:0;width:2px;height:14px;transition:transform .18s ease}
+.faq details[open] summary .pm::after{transform:rotate(90deg);opacity:0}
+.faq .answer{padding:0 0 16px;font-size:16px;line-height:1.55}
+
+/* ---------- final cta + footer ---------- */
+.final{padding:44px 0 40px}
+.final .btn-note{margin-top:16px}
+.final .btn small{font-size:14px}
+footer{background:var(--light);border-top:1px solid var(--line);padding:30px 0 40px}
+footer p{margin:0 0 14px;font-size:13.5px;line-height:1.62;color:#64748b}
+footer p:last-child{margin-bottom:0}
+footer strong{color:#334155}
+footer a{color:#475569}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  :root{--maxw:960px}
+  body{font-size:17.5px}
+  .wrap{padding:0 32px}
+  .topbar .wrap{min-height:64px}
+  .brand-name{font-size:12.5px}
+  .hero{padding:64px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center}
+  .hero h1{font-size:40px;line-height:1.1}
+  .hero p.lead{font-size:18px;max-width:470px}
+  .btn{display:inline-block;width:auto;padding:16px 30px;min-width:320px}
+  .mock{margin:0}
+  .mock-caption{max-width:420px;margin-left:auto;margin-right:auto}
+  section{padding:72px 0}
+  section.tight{padding:64px 0}
+  h2{font-size:34px;line-height:1.15}
+  .lead{max-width:680px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .two-col .card{height:100%}
+  .card + .card{margin-top:0}
+  .lessons{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .lesson{margin-top:0;display:flex;flex-direction:column}
+  .lesson .bullets{margin-bottom:12px}
+  .lesson .outcome{margin-top:auto}
+  .outcomes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .outcomes .card + .card{margin-top:0}
+  .card{padding:22px 24px}
+  .price{padding:44px 48px 36px;max-width:640px;margin:0 auto}
+  .amount .val{font-size:76px}
+  .guarantee{max-width:640px;margin-left:auto;margin-right:auto}
+  .quote{max-width:820px}
+  .faq{max-width:820px}
+  .final{text-align:center}
+  .final .btn{display:inline-block}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= TOPBAR ======================= -->
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </span>
+    <p class="brand-name">Seu primeiro site no ar com IA</p>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">6 aulas curtas · prompts prontos</span>
+        <h1>Seu primeiro site no ar<br>em um <em>fim de semana</em></h1>
+        <p class="lead">Sem saber programar. Você usa inteligência artificial para escrever o site e o GitHub Pages para publicar de graça. No domingo à noite, existe um endereço na internet funcionando, e o código dele fica guardado numa conta que é sua.</p>
+        <a class="btn" href="#preco" data-checkout>Quero publicar meu site<small>R$ 47 · pagamento único</small></a>
+        <p class="btn-note">Acesso pela Kiwify · 7 dias de garantia</p>
+      </div>
+
+      <div>
+        <div class="mock" role="img" aria-label="Desenho de um navegador mostrando o endereço seunome.github.io e uma página simples com título, botão e três blocos">
+          <div class="mock-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mock-url">seunome.github.io</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-nav" aria-hidden="true">
+              <span class="a"></span>
+              <span class="b"><i></i><i></i><i></i></span>
+            </div>
+            <div class="mock-hero" aria-hidden="true">
+              <div class="l w1"></div>
+              <div class="l w2"></div>
+              <div class="b"></div>
+            </div>
+            <div class="mock-cards" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="mock-caption">É esse tipo de endereço que você vai ter no fim: seu, gratuito e abrindo no celular de qualquer pessoa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PARA QUEM É ======================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Para quem é</p>
+    <h2>Feito para quem precisa de um site e não vai pagar agência</h2>
+    <p class="lead" style="margin-top:14px">Se você já tentou montar um site e travou no plano pago, no domínio ou no botão de publicar, o problema não era você. Era o caminho.</p>
+
+    <div class="two-col" style="margin-top:26px">
+      <div class="card">
+        <p class="card-kicker">Serve para você se...</p>
+        <ul class="checks">
+          <li>
+            <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>é <strong>autônomo ou freelancer</strong> e ainda não tem um lugar para mostrar o que faz</span>
+          </li>
+          <li>
+            <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>tem um <strong>negócio local</strong> (barbearia, salão, oficina, consultoria, ateliê) que hoje vive só de Instagram e boca a boca</span>
+          </li>
+          <li>
+            <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>quer <strong>aprender uma vez</strong> e conseguir repetir sozinho, para você ou para um cliente</span>
+          </li>
+          <li>
+            <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>prefere <strong>um site simples e no ar</strong> a um site perfeito que nunca sai do papel</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="card-kicker">Não serve se você quer...</p>
+        <ul class="crosses">
+          <li>
+            <span class="ico no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+            <span>uma <strong>loja virtual</strong> com carrinho, estoque e pagamento online. Aqui é um site de apresentação, de uma página.</span>
+          </li>
+          <li>
+            <span class="ico no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+            <span>ganhar dinheiro <strong>sem fazer nada</strong>. O curso entrega uma habilidade e um site publicado, não faturamento.</span>
+          </li>
+          <li>
+            <span class="ico no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+            <span>um site <strong>com 20 páginas</strong>, blog e área de login. Dá para chegar lá depois, mas não é o começo.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= O QUE VOCÊ RECEBE ======================= -->
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">O que você recebe</p>
+    <h2>Material curto, direto e reutilizável</h2>
+    <p class="lead" style="margin-top:14px">Nada de aula de 40 minutos sobre o que é HTML. Cada peça existe para resolver uma parte do caminho.</p>
+
+    <ul class="checks" style="margin-top:26px">
+      <li>
+        <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><strong>6 aulas em vídeo</strong>, curtas, na ordem em que o site é construído</span>
+      </li>
+      <li>
+        <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><strong>Prompts prontos para copiar e colar</strong>: os textos que você manda para a IA gerar o código, seção por seção</span>
+      </li>
+      <li>
+        <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><strong>O código-fonte do site das aulas</strong>, para abrir, comparar e publicar como seu</span>
+      </li>
+      <li>
+        <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><strong>Checklist de publicação</strong> para conferir antes de mandar o link para alguém</span>
+      </li>
+      <li>
+        <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span><strong>Acesso pela Kiwify</strong>, no computador ou no celular, para assistir e baixar os arquivos</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= AS 6 AULAS ======================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">As 6 aulas</p>
+    <h2>O caminho inteiro, do zero até o site no ar</h2>
+    <p class="lead" style="margin-top:14px">Na ordem. Cada aula termina com algo pronto na sua mão, para você não chegar na última sem saber onde travou.</p>
+
+    <div class="lessons" style="margin-top:24px">
+      <article class="lesson">
+        <div class="lesson-head">
+          <span class="num">1</span>
+          <h3>O caminho inteiro, em 10 minutos</h3>
+        </div>
+        <p class="desc">Entender onde um site mora e sair com as contas criadas.</p>
+        <ul class="bullets">
+          <li>O que é hospedagem e por que o GitHub Pages é gratuito</li>
+          <li>Site de uma página x loja virtual: qual é o seu caso</li>
+          <li>As três contas que vamos usar (e por que só essas)</li>
+        </ul>
+        <p class="outcome"><b>✓ No fim:</b> você sabe qual site vai publicar e as contas estão prontas.</p>
+      </article>
+
+      <article class="lesson">
+        <div class="lesson-head">
+          <span class="num">2</span>
+          <h3>O conteúdo que a IA precisa para acertar</h3>
+        </div>
+        <p class="desc">Escrever num documento as informações que viram o site.</p>
+        <ul class="bullets">
+          <li>O que uma página precisa ter: o que você faz, para quem, prova e contato</li>
+          <li>Como escrever o texto do seu negócio em meia hora</li>
+          <li>Escolher o tom e as cores antes de pedir código</li>
+          <li>O que nunca colocar: dado de cliente e promessa que você não cumpre</li>
+        </ul>
+        <p class="outcome"><b>✓ No fim:</b> um documento de conteúdo pronto para colar.</p>
+      </article>
+
+      <article class="lesson">
+        <div class="lesson-head">
+          <span class="num">3</span>
+          <h3>Gerando o site com IA, com os prompts prontos</h3>
+        </div>
+        <p class="desc">Transformar o seu documento em código de site.</p>
+        <ul class="bullets">
+          <li>Como pedir código para uma IA e o que fazer quando ela erra</li>
+          <li>Os três prompts do curso: estrutura, seções e ajustes</li>
+          <li>Onde colar o seu conteúdo para o site sair com a sua informação</li>
+        </ul>
+        <p class="outcome"><b>✓ No fim:</b> o arquivo do site gerado, abrindo no seu navegador.</p>
+      </article>
+
+      <article class="lesson">
+        <div class="lesson-head">
+          <span class="num">4</span>
+          <h3>Deixando com a sua cara, e bom no celular</h3>
+        </div>
+        <p class="desc">Ajustar texto, imagem e contato, testando de verdade no telefone.</p>
+        <ul class="bullets">
+          <li>Trocar textos, fotos e cores sem quebrar o layout</li>
+          <li>Testar no celular e no modo de visualização do navegador</li>
+          <li>Deixar o botão de WhatsApp funcionando</li>
+          <li>Os erros mais comuns: link quebrado, texto pequeno, imagem pesada</li>
+        </ul>
+        <p class="outcome"><b>✓ No fim:</b> site pronto e testado no seu celular.</p>
+      </article>
+
+      <article class="lesson">
+        <div class="lesson-head">
+          <span class="num">5</span>
+          <h3>No ar de graça, com endereço do GitHub</h3>
+        </div>
+        <p class="desc">Publicar o site e ter um link que abre em qualquer aparelho.</p>
+        <ul class="bullets">
+          <li>Criar o repositório com o nome certo (ele vira o seu endereço)</li>
+          <li>Subir os arquivos pelo navegador, sem terminal</li>
+          <li>Ativar o GitHub Pages e esperar a publicação</li>
+          <li>Testar em outro aparelho e corrigir o que não carregar</li>
+        </ul>
+        <p class="outcome"><b>✓ No fim:</b> site publicado e no ar, com endereço próprio.</p>
+      </article>
+
+      <article class="lesson">
+        <div class="lesson-head">
+          <span class="num">6</span>
+          <h3>Divulgar, e atualizar sozinho depois</h3>
+        </div>
+        <p class="desc">Colocar o link nos lugares certos e saber mudar o site sem refazer tudo.</p>
+        <ul class="bullets">
+          <li>Onde colocar o link: bio do Instagram, WhatsApp Business, Google Meu Negócio, assinatura de e-mail</li>
+          <li>Como atualizar o site depois, em minutos</li>
+          <li>Quando vale a pena um domínio próprio e como ligar um</li>
+          <li>Checklist final antes de divulgar</li>
+        </ul>
+        <p class="outcome"><b>✓ No fim:</b> site publicado, divulgado e você sabe mexer nele sozinho.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= O QUE SOBRA NO FIM ======================= -->
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">O que sobra no fim</p>
+    <h2>Não é um certificado. É um site no ar.</h2>
+    <p class="lead" style="margin-top:14px">No domingo à noite, quando você fechar o notebook, essas quatro coisas existem de verdade.</p>
+
+    <div class="outcomes" style="margin-top:24px">
+      <div class="card">
+        <h3>Um site publicado</h3>
+        <p>Com endereço do tipo <strong>seunome.github.io</strong>, abrindo em qualquer celular, sem propaganda de plataforma em cima.</p>
+      </div>
+      <div class="card">
+        <h3>O código é seu</h3>
+        <p>Guardado num repositório do GitHub na sua conta. Você não fica preso a nenhum construtor nem a uma mensalidade.</p>
+      </div>
+      <div class="card">
+        <h3>O processo para repetir</h3>
+        <p>Os prompts e o documento de conteúdo ficam com você. O segundo site sai bem mais rápido que o primeiro.</p>
+      </div>
+      <div class="card">
+        <h3>Autonomia para mudar</h3>
+        <p>Trocar um texto, uma foto, um preço ou uma cor deixa de ser motivo para chamar alguém.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PREÇO + GARANTIA ======================= -->
+<section id="preco">
+  <div class="wrap">
+    <div class="price">
+      <span class="pill">Pagamento único</span>
+      <p class="amount"><span class="cur">R$</span><span class="val">47</span></p>
+      <p class="sub">Sem mensalidade. Sem taxa de plataforma depois.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>6 aulas em vídeo</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Prompts prontos para copiar e colar</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>O código-fonte do site</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Checklist de publicação</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Acesso pela Kiwify, no computador ou no celular</span></li>
+      </ul>
+      <a class="btn" href="#preco" data-checkout>Quero meu site no ar<small>R$ 47 · pagamento único</small></a>
+      <p class="foot">Pix, cartão ou boleto pela Kiwify. O acesso é liberado depois da confirmação do pagamento.</p>
+    </div>
+
+    <div class="guarantee" style="margin-top:24px">
+      <span class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <div>
+        <h3>7 dias de garantia</h3>
+        <p>Direito de arrependimento previsto no Código de Defesa do Consumidor (art. 49). Comprou, assistiu, não era para você? Peça o reembolso pela Kiwify dentro de 7 dias e o valor volta. Sem precisar justificar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HONESTIDADE ======================= -->
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Antes de comprar, leia isto</p>
+    <h2>O que este curso promete, e o que não promete</h2>
+    <blockquote class="quote" style="margin-top:20px">O que está prometido é o que está escrito nesta página: as seis aulas, os prompts, o código do site e o caminho até o seu site publicado e funcionando. Não existe garantia de faturamento, de clientes, de renda ou de resultado financeiro. Um site ajuda quem já tem um serviço para mostrar, mas quem traz cliente é o seu trabalho e a sua divulgação.</blockquote>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Dúvidas</p>
+    <h2>Perguntas frequentes</h2>
+
+    <div class="faq" style="margin-top:22px">
+      <details>
+        <summary>Preciso saber programar?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Não. O curso foi feito para quem nunca escreveu código. Você escreve o conteúdo e os prompts, e a IA devolve o código do site. Na aula 3 você vê o que fazer quando a IA erra, sem precisar entender HTML.</div>
+      </details>
+      <details>
+        <summary>Preciso pagar hospedagem ou domínio?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Para publicar, não. O GitHub Pages hospeda o site de graça e o endereço fica no formato seunome.github.io. Domínio próprio é opcional e só vale a pena depois que o site está no ar: a aula 6 explica quando e como ligar um.</div>
+      </details>
+      <details>
+        <summary>Quanto tempo leva?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Um fim de semana. São 6 aulas curtas, na ordem. Se você já tiver o texto do negócio, dá para montar o site no sábado e publicar no domingo.</div>
+      </details>
+      <details>
+        <summary>Preciso de computador?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Para montar o site, sim: um computador com navegador basta, sem instalar nada. Para assistir às aulas e baixar os arquivos, o celular serve.</div>
+      </details>
+      <details>
+        <summary>Serve para qualquer tipo de negócio?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Serve para quem precisa de um site de apresentação de uma página: autônomo, freelancer, negócio local, consultoria. Não é para loja virtual com carrinho, blog com 20 páginas ou área de login.</div>
+      </details>
+      <details>
+        <summary>A ferramenta de IA é paga?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Você consegue fazer o curso com a versão gratuita de uma IA de chat. Se já usa uma paga, melhor ainda. O curso não vende nem exige assinatura de nenhuma ferramenta.</div>
+      </details>
+      <details>
+        <summary>Como recebo o acesso?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Pela Kiwify, no e-mail que você usar na compra, logo depois da confirmação do pagamento. O acesso é pela plataforma, no computador ou no celular, e os arquivos podem ser baixados.</div>
+      </details>
+      <details>
+        <summary>Posso usar o site para um cliente?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Sim. O código e o processo são seus: os prompts e o documento de conteúdo ficam com você. Você pode repetir para quantos clientes quiser.</div>
+      </details>
+      <details>
+        <summary>E se eu não gostar?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Você tem 7 dias para pedir o reembolso pela Kiwify, sem precisar justificar. É o direito de arrependimento previsto no Código de Defesa do Consumidor.</div>
+      </details>
+      <details>
+        <summary>Isso vai me fazer ganhar dinheiro?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="answer">Não há garantia de faturamento, de clientes nem de renda. O curso entrega uma habilidade e um site publicado. Quem traz cliente é o seu trabalho e a sua divulgação.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA FINAL ======================= -->
+<section class="final">
+  <div class="wrap">
+    <a class="btn" href="#preco" data-checkout>Começar agora, R$ 47<small>6 aulas · prompts · código do site · garantia de 7 dias</small></a>
+    <p class="btn-note">Acesso pela Kiwify. Produto digital: nada é enviado pelo correio.</p>
+  </div>
+</section>
+
+<!-- ======================= RODAPÉ ======================= -->
+<footer>
+  <div class="wrap">
+    <p><strong>Seu primeiro site no ar com IA</strong> · produto digital vendido pela Kiwify.</p>
+    <p>Este material ensina a criar e publicar um site. Não há promessa nem garantia de faturamento, renda ou número de clientes.</p>
+    <p>Este produto não é afiliado, patrocinado ou endossado pela Kiwify, pelo GitHub ou por qualquer empresa de inteligência artificial. As marcas citadas pertencem aos seus respectivos donos.</p>
+    <p>Dúvidas ou suporte: <a id="suporte-link" href="mailto:suporte@example.com"><span id="suporte-email">suporte@example.com</span></a></p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================================
+   PONTO DE TROCA 1 — CHECKOUT_URL
+   Cole o link de checkout da Kiwify entre as aspas. Enquanto estiver vazio,
+   todos os botões de compra levam ao bloco de preço desta página (#preco).
+   Exemplo: var CHECKOUT_URL = "https://pay.kiwify.com.br/AbCdEfG";
+   ========================================================================== */
+var CHECKOUT_URL = "";
+
+/* ============================================================================
+   PONTO DE TROCA 2 — SUPORTE_EMAIL
+   E-mail de suporte do rodapé (usado no texto visível e no link mailto).
+   ========================================================================== */
+var SUPORTE_EMAIL = "suporte@example.com";
+
+(function () {
+  var dest = (CHECKOUT_URL && CHECKOUT_URL.trim()) ? CHECKOUT_URL.trim() : "#preco";
+  var links = document.querySelectorAll("[data-checkout]");
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute("href", dest);
+    if (dest.indexOf("http") === 0) {
+      links[i].setAttribute("target", "_blank");
+      links[i].setAttribute("rel", "noopener");
+    }
+  }
+
+  var email = (SUPORTE_EMAIL && SUPORTE_EMAIL.trim()) ? SUPORTE_EMAIL.trim() : "";
+  var mail = document.getElementById("suporte-link");
+  var label = document.getElementById("suporte-email");
+  if (email) {
+    if (mail) mail.setAttribute("href", "mailto:" + email);
+    if (label) label.textContent = email;
+  }
+})();
+</script>
+</body>
+</html>
