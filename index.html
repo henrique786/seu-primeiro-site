@@ -10,13 +10,28 @@
 <meta property="og:description" content="6 aulas curtas, prompts prontos e o código do site. Do zero ao seu site publicado no GitHub Pages em um fim de semana. R$ 47, pagamento único.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://henrique786.github.io/seu-primeiro-site/">
+<meta property="og:site_name" content="Seu primeiro site no ar com IA">
+<meta property="og:image" content="https://henrique786.github.io/seu-primeiro-site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seu primeiro site no ar com IA: 6 aulas curtas, prompts prontos, R$ 47">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seu primeiro site no ar com IA">
+<meta name="twitter:description" content="6 aulas curtas, prompts prontos e o código do site. Do zero ao seu site publicado no GitHub Pages em um fim de semana. R$ 47, pagamento único.">
+<meta name="twitter:image" content="https://henrique786.github.io/seu-primeiro-site/og-image.png">
+<link rel="canonical" href="https://henrique786.github.io/seu-primeiro-site/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315803d'/%3E%3Cpath d='M10 22 22 10M11 10h11v11' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--
   ============================================================================
   PONTOS DE TROCA  (edite só estes dois valores, no <script> no fim do arquivo)
 
   1) CHECKOUT_URL  -> link de checkout da Kiwify.
-     Enquanto estiver vazio, todos os botões de compra apontam para o bloco de
-     preço desta própria página (#preco).
+     O mesmo link está escrito nos três botões de compra do HTML, para a compra
+     funcionar mesmo sem JavaScript. Se trocar o link, troque nos dois lugares.
+     Enquanto estiver vazio, todos os botões apontam para o bloco de preço
+     desta própria página (#preco).
 
   2) SUPORTE_EMAIL -> e-mail de suporte do rodapé (texto visível + mailto).
   ============================================================================
@@ -34,6 +49,7 @@
 </script>
 <style>
 :root{
+  color-scheme:dark;
   --bg:#0b1220;
   --band:#111a2b;
   --surface:#151f33;
@@ -59,8 +75,8 @@
   --pill-bg:rgba(34,197,94,.12);
   --pill-line:rgba(34,197,94,.38);
   --pill-ink:#5ee08a;
-  --btn:#16a34a;
-  --btn-hover:#12913f;
+  --btn:#15803d;
+  --btn-hover:#116b33;
   --price-bg:linear-gradient(180deg,#131d31 0%,#18233a 100%);
   --price-line:rgba(255,255,255,.10);
   --price-ink:#ffffff;
@@ -85,6 +101,7 @@
   --maxw:720px;
 }
 html[data-theme="light"]{
+  color-scheme:light;
   --bg:#ffffff;
   --band:#f1f5f9;
   --surface:#ffffff;
@@ -210,7 +227,7 @@ section.tight{padding:36px 0}
   color:var(--pill-ink);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 }
 .hero h1{
-  color:var(--hero-ink);font-size:33px;line-height:1.15;margin:0 0 16px;letter-spacing:-.03em;
+  color:var(--hero-ink);font-size:clamp(26px,8.4vw,33px);line-height:1.15;margin:0 0 16px;letter-spacing:-.03em;
 }
 .hero h1 em{font-style:normal;color:var(--green-text)}
 .hero p.lead{color:var(--hero-text);margin:0 0 26px}
@@ -222,7 +239,7 @@ section.tight{padding:36px 0}
   transition:background .15s ease, transform .15s ease;
 }
 .btn:hover{background:var(--btn-hover)}
-.btn small{display:block;margin-top:5px;font-size:15px;font-weight:500;color:rgba(255,255,255,.92)}
+.btn small{display:block;margin-top:5px;font-size:15px;font-weight:500;color:#fff;text-wrap:balance}
 .btn-note{margin:16px 0 0;text-align:center;font-size:14px;color:var(--hero-muted)}
 
 /* ---------- browser mock ---------- */
@@ -371,12 +388,12 @@ footer{background:var(--band);border-top:1px solid var(--line);padding:30px 0 40
 footer p{margin:0 0 14px;font-size:13.5px;line-height:1.62;color:var(--muted)}
 footer p:last-child{margin-bottom:0}
 footer strong{color:var(--body)}
-footer a{color:var(--body)}
+footer a{color:var(--body);display:inline-block;padding:8px 0}
 
 /* ---------- alternador de tema ---------- */
 .theme-toggle{
-  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
-  width:36px;height:36px;padding:0;border-radius:10px;cursor:pointer;
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;padding:0;border-radius:12px;cursor:pointer;
   background:var(--toggle-bg);border:1px solid var(--toggle-line);color:var(--toggle-ink);
   transition:background .15s ease,border-color .15s ease;
 }
@@ -386,6 +403,47 @@ footer a{color:var(--body)}
 .theme-toggle .icone-sol{display:none}
 html[data-theme="light"] .theme-toggle .icone-sol{display:block}
 html[data-theme="light"] .theme-toggle .icone-lua{display:none}
+
+/* ---------- foco visível no teclado ---------- */
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:2px solid var(--green-text);outline-offset:3px;
+}
+.skip{
+  position:absolute;left:12px;top:-64px;z-index:100;
+  background:var(--btn);color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+  padding:12px 16px;border-radius:10px;transition:top .15s ease;
+}
+.skip:focus{top:10px}
+
+/* ---------- barra de compra fixa (celular) ---------- */
+.buybar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;visibility:hidden;
+  transform:translateY(110%);transition:transform .22s ease,visibility .22s;
+  background:var(--topbar);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -14px 34px -20px rgba(0,0,0,.85);
+}
+.buybar.on{transform:none;visibility:visible}
+.buybar .wrap{display:flex;align-items:center;gap:14px;padding:0}
+.buybar .bp{flex:0 0 auto;line-height:1.2}
+.buybar .bp b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.buybar .bp span{font-size:12px;color:var(--muted)}
+.buybar .btn{flex:1 1 auto;width:auto;margin:0;padding:13px 16px;font-size:16px;min-width:0}
+body.buybar-on{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+
+/* ---------- telas bem estreitas ---------- */
+@media (max-width:359px){
+  .brand-name{font-size:11px;letter-spacing:.06em}
+  .pill{font-size:10.5px;letter-spacing:.06em;padding:6px 12px}
+}
+
+/* ---------- menos movimento, se o sistema pedir ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+}
 
 /* ---------- desktop ---------- */
 @media (min-width:900px){
@@ -406,6 +464,9 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
   h2{font-size:34px;line-height:1.15}
   .lead{max-width:680px}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .checks-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;align-items:start}
+  .checks-grid li{margin:0}
+  .buybar{display:none}
   .two-col .card{height:100%}
   .card + .card{margin-top:0}
   .lessons{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -426,6 +487,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
 <!-- ======================= TOPBAR ======================= -->
 <header class="topbar">
@@ -442,6 +504,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </header>
 
 <!-- ======================= HERO ======================= -->
+<main id="conteudo">
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
@@ -449,7 +512,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
         <span class="pill">6 aulas curtas · prompts prontos</span>
         <h1>Seu primeiro site no ar<br>em um <em>fim de semana</em></h1>
         <p class="lead">Sem saber programar. Você usa inteligência artificial para escrever o site e o GitHub Pages para publicar de graça. No domingo à noite, existe um endereço na internet funcionando, e o código dele fica guardado numa conta que é sua.</p>
-        <a class="btn" href="#preco" data-checkout>Quero publicar meu site<small>R$ 47 · pagamento único</small></a>
+        <a class="btn" href="https://pay.kiwify.com.br/jn4allL" target="_blank" rel="noopener" data-checkout>Quero publicar meu site<small>R$ 47 · pagamento único</small></a>
         <p class="btn-note">Acesso pela Kiwify · 7 dias de garantia</p>
       </div>
 
@@ -479,7 +542,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </section>
 
 <!-- ======================= PARA QUEM É ======================= -->
-<section>
+<section id="para-quem">
   <div class="wrap">
     <p class="eyebrow">Para quem é</p>
     <h2>Feito para quem precisa de um site e não vai pagar agência</h2>
@@ -530,13 +593,13 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </section>
 
 <!-- ======================= O QUE VOCÊ RECEBE ======================= -->
-<section class="band">
+<section class="band" id="recebe">
   <div class="wrap">
     <p class="eyebrow">O que você recebe</p>
     <h2>Material curto, direto e reutilizável</h2>
     <p class="lead" style="margin-top:14px">Nada de aula de 40 minutos sobre o que é HTML. Cada peça existe para resolver uma parte do caminho.</p>
 
-    <ul class="checks" style="margin-top:26px">
+    <ul class="checks checks-grid" style="margin-top:26px">
       <li>
         <span class="ico ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
         <span><strong>6 aulas em vídeo</strong>, curtas, na ordem em que o site é construído</span>
@@ -562,7 +625,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </section>
 
 <!-- ======================= AS 6 AULAS ======================= -->
-<section>
+<section id="aulas">
   <div class="wrap">
     <p class="eyebrow">As 6 aulas</p>
     <h2>O caminho inteiro, do zero até o site no ar</h2>
@@ -660,7 +723,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </section>
 
 <!-- ======================= O QUE SOBRA NO FIM ======================= -->
-<section class="band">
+<section class="band" id="resultado">
   <div class="wrap">
     <p class="eyebrow">O que sobra no fim</p>
     <h2>Não é um certificado. É um site no ar.</h2>
@@ -701,7 +764,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Checklist de publicação</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Acesso pela Kiwify, no computador ou no celular</span></li>
       </ul>
-      <a class="btn" href="#preco" data-checkout>Quero meu site no ar<small>R$ 47 · pagamento único</small></a>
+      <a class="btn" href="https://pay.kiwify.com.br/jn4allL" target="_blank" rel="noopener" data-checkout>Quero meu site no ar<small>R$ 47 · pagamento único</small></a>
       <p class="foot">Pix, cartão ou boleto pela Kiwify. O acesso é liberado depois da confirmação do pagamento.</p>
     </div>
 
@@ -718,7 +781,7 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </section>
 
 <!-- ======================= HONESTIDADE ======================= -->
-<section class="band">
+<section class="band" id="promessa">
   <div class="wrap">
     <p class="eyebrow">Antes de comprar, leia isto</p>
     <h2>O que este curso promete, e o que não promete</h2>
@@ -727,49 +790,49 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 </section>
 
 <!-- ======================= FAQ ======================= -->
-<section>
+<section id="faq">
   <div class="wrap">
     <p class="eyebrow">Dúvidas</p>
     <h2>Perguntas frequentes</h2>
 
     <div class="faq" style="margin-top:22px">
-      <details>
+      <details name="faq">
         <summary>Preciso saber programar?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Não. O curso foi feito para quem nunca escreveu código. Você escreve o conteúdo e os prompts, e a IA devolve o código do site. Na aula 3 você vê o que fazer quando a IA erra, sem precisar entender HTML.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Preciso pagar hospedagem ou domínio?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Para publicar, não. O GitHub Pages hospeda o site de graça e o endereço fica no formato seunome.github.io. O curso não ensina a ligar um domínio próprio: o site fica no endereço gratuito do GitHub.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Quanto tempo leva?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Um fim de semana. São 6 aulas curtas, na ordem. Se você já tiver o texto do negócio, dá para montar o site no sábado e publicar no domingo.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Preciso de computador?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Para montar o site, sim: um computador com navegador basta, sem instalar nada. Para assistir às aulas e baixar os arquivos, o celular serve.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Serve para qualquer tipo de negócio?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Serve para quem precisa de um site de apresentação de uma página: autônomo, freelancer, negócio local, consultoria. Não é para loja virtual com carrinho, blog com 20 páginas ou área de login.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>A ferramenta de IA é paga?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Você consegue fazer o curso com a versão gratuita de uma IA de chat. Se já usa uma paga, melhor ainda. O curso não vende nem exige assinatura de nenhuma ferramenta.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Como recebo o acesso?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Pela Kiwify, no e-mail que você usar na compra, logo depois da confirmação do pagamento. O acesso é pela plataforma, no computador ou no celular, e os arquivos podem ser baixados.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Posso usar o site para um cliente?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Sim. O código e o processo são seus: os prompts e o documento de conteúdo ficam com você. Você pode repetir para quantos clientes quiser.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>E se eu não gostar?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Você tem 7 dias para pedir o reembolso pela Kiwify, sem precisar justificar. É o direito de arrependimento previsto no Código de Defesa do Consumidor.</div>
       </details>
-      <details>
+      <details name="faq">
         <summary>Isso vai me fazer ganhar dinheiro?<span class="pm" aria-hidden="true"></span></summary>
         <div class="answer">Não há garantia de faturamento, de clientes nem de renda. O curso entrega uma habilidade e um site publicado. Quem traz cliente é o seu trabalho e a sua divulgação.</div>
       </details>
@@ -780,10 +843,11 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
 <!-- ======================= CTA FINAL ======================= -->
 <section class="final">
   <div class="wrap">
-    <a class="btn" href="#preco" data-checkout>Começar agora, R$ 47<small>6 aulas · prompts · código do site · garantia de 7 dias</small></a>
+    <a class="btn" href="https://pay.kiwify.com.br/jn4allL" target="_blank" rel="noopener" data-checkout>Começar agora, R$ 47<small>6 aulas · prompts · código · garantia de 7 dias</small></a>
     <p class="btn-note">Acesso pela Kiwify. Produto digital: nada é enviado pelo correio.</p>
   </div>
 </section>
+</main>
 
 <!-- ======================= RODAPÉ ======================= -->
 <footer>
@@ -794,6 +858,14 @@ html[data-theme="light"] .theme-toggle .icone-lua{display:none}
     <p>Dúvidas: <a id="suporte-link" href="mailto:henriquepereiramartins8@gmail.com"><span id="suporte-email">henriquepereiramartins8@gmail.com</span></a></p>
   </div>
 </footer>
+
+<!-- ======================= BARRA DE COMPRA (celular) ======================= -->
+<div class="buybar" id="barra-compra">
+  <div class="wrap">
+    <div class="bp"><b>R$ 47</b><span>pagamento único</span></div>
+    <a class="btn" href="https://pay.kiwify.com.br/jn4allL" target="_blank" rel="noopener" data-checkout>Comprar agora</a>
+  </div>
+</div>
 
 <script>
 /* ============================================================================
@@ -852,6 +924,40 @@ var SUPORTE_EMAIL = "henriquepereiramartins8@gmail.com";
       aplicaTema(temaAtual() === "light" ? "dark" : "light", true);
     });
   }
+  /* ---------- barra de compra fixa no celular ---------- */
+  var barra = document.getElementById("barra-compra");
+  if (barra) {
+    var alvoPreco = document.getElementById("preco");
+    var alvoFinal = document.querySelector(".final");
+    var visivel = null;
+    var avaliaBarra = function () {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var esconder = y < 480;
+      var vh = window.innerHeight || 0;
+      if (alvoPreco) {
+        var r = alvoPreco.getBoundingClientRect();
+        if (r.top < vh - 60 && r.bottom > 60) esconder = true;
+      }
+      if (alvoFinal) {
+        var rf = alvoFinal.getBoundingClientRect();
+        if (rf.top < vh - 40 && rf.bottom > 0) esconder = true;
+      }
+      var mostrar = !esconder;
+      if (mostrar === visivel) return;
+      visivel = mostrar;
+      if (mostrar) {
+        barra.classList.add("on");
+        document.body.classList.add("buybar-on");
+      } else {
+        barra.classList.remove("on");
+        document.body.classList.remove("buybar-on");
+      }
+    };
+    window.addEventListener("scroll", avaliaBarra, { passive: true });
+    window.addEventListener("resize", avaliaBarra);
+    avaliaBarra();
+  }
+
   if (window.matchMedia) {
     var mqTema = window.matchMedia("(prefers-color-scheme: light)");
     var aoMudarSistema = function (e) {
